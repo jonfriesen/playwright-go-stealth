@@ -41,8 +41,8 @@ func main() {
 
 	// Take a screenshot without stealth script
 	_, err = pageNoStealth.Screenshot(playwright.PageScreenshotOptions{
-		FullPage: playwright.Bool(true),
-		Path:     playwright.String("without_stealth.png"),
+		FullPage: new(true),
+		Path:     new("without_stealth.png"),
 	})
 	if err != nil {
 		log.Fatalf("could not take screenshot: %v", err)
@@ -51,7 +51,7 @@ func main() {
 
 	// Create a new page with stealth script
 	pageWithStealth, err := browser.NewPage(playwright.BrowserNewPageOptions{
-		UserAgent: playwright.String(userAgent),
+		UserAgent: new(userAgent),
 	})
 	if err != nil {
 		log.Fatalf("could not create page: %v", err)
@@ -76,8 +76,8 @@ func main() {
 
 	// Take a screenshot with stealth script
 	_, err = pageWithStealth.Screenshot(playwright.PageScreenshotOptions{
-		FullPage: playwright.Bool(true),
-		Path:     playwright.String("with_stealth.png"),
+		FullPage: new(true),
+		Path:     new("with_stealth.png"),
 	})
 	if err != nil {
 		log.Fatalf("could not take screenshot: %v", err)

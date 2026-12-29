@@ -53,7 +53,7 @@ func DefaultOptions() Options {
 // The Inject function uses the AddInitScript method to ensure the stealth script is executed before any other scripts on the page. This method is effective in bypassing many bot detection systems that run their detection logic early in the page lifecycle.
 func Inject(page playwright.Page) error {
 	return page.AddInitScript(playwright.Script{
-		Content: playwright.String(StealthJS),
+		Content: new(StealthJS),
 	})
 }
 
@@ -82,7 +82,7 @@ func Inject(page playwright.Page) error {
 func InjectWithOptions(page playwright.Page, opts Options) error {
 	// Always inject the base stealth script
 	if err := page.AddInitScript(playwright.Script{
-		Content: playwright.String(StealthJS),
+		Content: new(StealthJS),
 	}); err != nil {
 		return err
 	}
@@ -90,7 +90,7 @@ func InjectWithOptions(page playwright.Page, opts Options) error {
 	// Inject optional Chrome stealth script
 	if opts.ChromeStealth {
 		if err := page.AddInitScript(playwright.Script{
-			Content: playwright.String(ChromeStealthJS),
+			Content: new(ChromeStealthJS),
 		}); err != nil {
 			return err
 		}
