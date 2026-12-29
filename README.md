@@ -25,6 +25,29 @@ if err != nil {
 
 The `example/main.go` will generate two, full page screenshots showing the bot detection results. This can be run with `go run example/main.go` and the screenshots will be saved in the location you run the command from.
 
+## Development
+
+Use Go 1.27 or newer. Run `make` or `make check` for the same checks as CI.
+
+| Command | Purpose |
+| --- | --- |
+| `make fmt` | Format Go source files |
+| `make vet` | Check for suspicious Go constructs |
+| `make fix` | Apply Go source modernizations |
+| `make build` | Compile the package and example |
+| `make test` | Run Go tests |
+| `make test-race` | Run Go tests with the race detector (requires a C compiler) |
+| `make tidy` | Update module requirements and checksums |
+| `make check` | Check formatting, pending fixes, module tidiness, vet, build, and race tests |
+
+`make fmt-check`, `make fix-check`, and `make tidy-check` report required changes
+without applying them.
+
+GitHub Actions runs `make check` for pull requests targeting `main` and pushes to
+`main`, including merges. It uses the Hotlap `hotlap-2vcpu-ubuntu-2604-full` runner
+for its build tools and installs the Go version specified in `go.mod`. The
+repository must be connected to Hotlap with that runner label available.
+
 ## Updates
 The `stealth.min.js` file will be periodically updated in this repo. Further updates or specific versions are not supported or tracked at this time. However, I would accept contributions to include this functionality.
 
